@@ -30,7 +30,7 @@ The free configuration uses one instance and sleeps after inactivity. Allow a co
 
 | Setting | Operator action |
 |---|---|
-| BASELINE_URI | Default to /etc/secrets/baseline.b64. Set a Render secret file named baseline.b64 using the private seed output. Alternatively use a secret HTTPS location on the approved private artifact host or an absolute mounted path. Require a direct response. Never log signed links. Ensure access survives cold starts and rotate before expiry. |
+| BASELINE_URI | Use /etc/secrets/baseline.1.b64 and mount both baseline.1.b64 and baseline.2.b64 as Render secret files. The app joins the two parts and verifies the original SHA-256 before serving. Alternatively use a secret HTTPS location on the approved private artifact host or an absolute mounted path. Require a direct response. Never log signed links. Ensure access survives cold starts and rotate before expiry. |
 | BASELINE_SHA256 | Pin the verified compressed bytes in the host secret settings independently of the artifact. |
 | POLICY_VERSION | Use the matching contract version from the approved build. |
 | STREAMLIT_BROWSER_SERVER_ADDRESS | Use the assigned host name only, without scheme or path. Use localhost when checking locally. |

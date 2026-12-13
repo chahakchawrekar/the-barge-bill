@@ -28,6 +28,15 @@ def permit_upload():
 
 def acquire(uri):
     if uri.startswith("/"):
+        if uri.endswith(".1.b64"):
+            chunks = []
+            for path in (uri, uri.removesuffix(".1.b64") + ".2.b64"):
+                with Path(path).open("rb") as f:
+                    part = f.read(512001)
+                if not part.strip() or len(part) > 512000:
+                    raise ValueError("Invalid secret part")
+                chunks.append(b"".join(part.split()))
+            return b64decode(b"".join(chunks), validate=True)
         with Path(uri).open("rb") as f:
             if uri.endswith(".b64"):
                 data = f.read(1_000_001)

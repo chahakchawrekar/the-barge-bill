@@ -57,3 +57,13 @@ def test_secret_file(tmp_path):
     secret.write_bytes(b"not!valid")
     with pytest.raises(ValueError):
         release.acquire(str(secret))
+
+
+def test_split_secret_requires_both_parts(tmp_path):
+    first = tmp_path / "baseline.1.b64"
+    first.write_bytes(b"YWJj\n")
+    with pytest.raises(FileNotFoundError):
+        release.acquire(str(first))
+    second = tmp_path / "baseline.2.b64"
+    second.write_bytes(b"ZGVm\n")
+    assert release.acquire(str(first)) == b"abcdef"

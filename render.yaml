@@ -11,7 +11,7 @@ services:
     healthCheckPath: /_stcore/health
     envVars:
       - key: BASELINE_URI
-        value: /etc/secrets/baseline.b64
+        value: /etc/secrets/baseline.1.b64
       - key: BASELINE_SHA256
         sync: false
       - key: POLICY_VERSION

@@ -133,7 +133,10 @@ def main():
         encoded = b64encode(data)
         if len(encoded) > 1_000_000:
             raise ValueError("Private evidence exceeds the free deployment secret limit")
-        (out / "baseline.b64").write_bytes(encoded)
+        # Stay below the Docker builder's individual secret limit.
+        split = (len(encoded) // 8) * 4
+        for n, chunk in enumerate((encoded[:split], encoded[split:]), 1):
+            (out / f"baseline.{n}.b64").write_bytes(chunk)
         (out / "baseline.sha256").write_text(digest(data) + "\n")
         print("Independent replay passed", digest(data))
         return
