@@ -1,0 +1,13 @@
+version = "clients-v1"
+source = "Contracts.pdf pp1–2 §§2.1–2.3"
+
+[sabine]
+markup = "0.10"
+
+[ascension]
+notice_days = 7
+cap_start = 2026-06-01
+cap_tons = "40000"
+base_usd_per_gallon = "4.90"
+band = "0.05"
+gallons_per_ton = "1.60"

@@ -1,0 +1,42 @@
+# Pelican vendor contract, Contracts.pdf p1 §§1.1–1.2. No effective dates in excerpt.
+version = "pelican-v1"
+source = "Contracts.pdf p1 §§1.1–1.2"
+minimum_tons = "1500"
+base_usd_per_gallon = "2.50"
+
+[origins.riverbend]
+names = ["Riverbend Quarry", "Riverbend Qry"]
+city = "Cape Girardeau MO"
+gallons_per_ton = "1.75"
+
+[origins.ohio]
+names = ["Ohio Valley Stone", "Ohio Valley Stn"]
+city = "Paducah KY"
+gallons_per_ton = "1.40"
+
+[docks.gulf]
+name = "Gulf Terminal Dock"
+city = "Cameron LA"
+contract = "51207"
+job = "3108.002"
+
+[docks.river_road]
+name = "River Road Dock"
+city = "Burnside LA"
+contract = "51219"
+job = "3115.006"
+
+[docks.tensas]
+name = "Tensas Landing"
+city = "Waterproof LA"
+contract = "51233"
+job = "3120.001"
+
+# USD per billed ton
+[rates.riverbend]
+gulf = "18.40"
+river_road = "16.65"
+tensas = "12.90"
+
+[rates.ohio]
+gulf = "19.85"

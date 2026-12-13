@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env*
+private/
+*.pdf
+*.xlsx
+*.csv
+*.gz
+*.b64
+*.pem
+*.key
+.DS_Store

@@ -1,0 +1,30 @@
+# Local release candidate only. Apply only after approval of exposure and spend.
+services:
+  - type: web
+    name: barge-bill
+    runtime: docker
+    plan: free
+    numInstances: 1
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: BASELINE_URI
+        value: /etc/secrets/baseline.b64
+      - key: BASELINE_SHA256
+        sync: false
+      - key: POLICY_VERSION
+        value: pelican-v1
+      - key: STREAMLIT_BROWSER_SERVER_ADDRESS
+        sync: false
+      - key: EIA_TIMEOUT_SECONDS
+        value: "6"
+      - key: MAX_FILE_MB
+        value: "20"
+      - key: MAX_BATCH_MB
+        value: "100"
+      - key: OCR_TIMEOUT_SECONDS
+        value: "30"
+      - key: LOG_LEVEL
+        value: warning
